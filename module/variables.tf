@@ -44,7 +44,7 @@ variable "iam_role_name" {
 }
 
 variable "lifecycle_manage_existing_repos" {
-  description = "Attach the lifecycle policy to every repository already in the registry (the creation template only covers repositories created afterwards)"
+  description = "Attach the lifecycle policy to existing repositories under the ecr_products prefixes (the creation template only covers repositories created afterwards)"
   type        = bool
   default     = true
 }

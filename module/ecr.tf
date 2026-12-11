@@ -62,7 +62,11 @@ resource "aws_ecr_registry_scanning_configuration" "this" {
 data "aws_ecr_repositories" "all" {}
 
 resource "aws_ecr_lifecycle_policy" "existing" {
-  for_each = var.lifecycle_manage_existing_repos ? data.aws_ecr_repositories.all.names : toset([])
+  # Only repositories under the product prefixes this module manages.
+  for_each = var.lifecycle_manage_existing_repos ? toset([
+    for n in data.aws_ecr_repositories.all.names : n
+    if anytrue([for p in var.ecr_products : startswith(n, "${p}/")])
+  ]) : toset([])
 
   repository = each.value
   policy     = local.ecr_lifecycle_policy

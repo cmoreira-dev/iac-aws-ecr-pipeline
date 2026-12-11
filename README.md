@@ -9,7 +9,7 @@ not specific to one repo/product. Creates:
   automatically by AWS on first push, without needing an
   `aws_ecr_repository` per component.
 - A **lifecycle policy** (keep the N most recent tagged images, expire untagged
-  ones after X days), on the creation template and on every existing repository.
+  ones after X days), on the creation template and on existing repositories under the product prefixes.
 - The registry's **scanning configuration** (scan on push, `BASIC` or
   `ENHANCED` level).
 - The GitHub Actions **OIDC identity provider** (`token.actions.githubusercontent.com`).
