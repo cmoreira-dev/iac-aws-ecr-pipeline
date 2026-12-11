@@ -19,8 +19,14 @@ variable "image_tag_mutability" {
   default     = "IMMUTABLE"
 }
 
+variable "lifecycle_keep_tagged_count" {
+  description = "Number of most recent tagged images kept per repository; older tagged images expire. Must cover every tag still deployed (rollbacks included)."
+  type        = number
+  default     = 2
+}
+
 variable "lifecycle_untagged_expire_days" {
-  description = "Days until untagged images expire in repositories created via template"
+  description = "Days until untagged images expire"
   type        = number
   default     = 14
 }
@@ -35,4 +41,10 @@ variable "iam_role_name" {
   description = "Name of the IAM role assumed by GitHub Actions via OIDC"
   type        = string
   default     = "gha-cmoreira-dev-ecr-push"
+}
+
+variable "lifecycle_manage_existing_repos" {
+  description = "Attach the lifecycle policy to every repository already in the registry (the creation template only covers repositories created afterwards)"
+  type        = bool
+  default     = true
 }

@@ -8,6 +8,8 @@ not specific to one repo/product. Creates:
   components (`api`, `ui`, `worker`, ...) under a product are created
   automatically by AWS on first push, without needing an
   `aws_ecr_repository` per component.
+- A **lifecycle policy** (keep the N most recent tagged images, expire untagged
+  ones after X days), on the creation template and on every existing repository.
 - The registry's **scanning configuration** (scan on push, `BASIC` or
   `ENHANCED` level).
 - The GitHub Actions **OIDC identity provider** (`token.actions.githubusercontent.com`).
@@ -63,7 +65,9 @@ inputs = {
 | `ecr_products` | yes | — | Product prefixes (folders) in ECR |
 | `github_repos` | yes | — | `"org/repo"` repos authorized to assume the role, restricted to `main` |
 | `image_tag_mutability` | no | `IMMUTABLE` | Tag mutability on repos created via template |
+| `lifecycle_keep_tagged_count` | no | `2` | Most recent tagged images kept per repository; older ones expire. Must cover every tag still deployed |
 | `lifecycle_untagged_expire_days` | no | `14` | Expiration for untagged images |
+| `lifecycle_manage_existing_repos` | no | `true` | Also attach the lifecycle policy to repositories that already exist (the template only covers new ones) |
 | `ecr_scan_type` | no | `BASIC` | `BASIC` (Inspector Classic, free) or `ENHANCED` (Inspector v2, cost per image) |
 | `github_oidc_thumbprint` | no | current GitHub thumbprint | Only change if GitHub rotates the certificate |
 | `iam_role_name` | no | `gha-cmoreira-dev-ecr-push` | IAM role name |
