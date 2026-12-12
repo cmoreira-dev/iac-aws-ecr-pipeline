@@ -35,13 +35,13 @@ This module is meant to be consumed via Terragrunt from
 `<live-infra-repo>`, pointing `source` at this repo:
 
 ```hcl
-# <live-infra-repo>/ecr-pipeline/terragrunt.hcl (example — not created yet)
+# <live-infra-repo>/aws/<account>/<region>/ecr/terragrunt.hcl
 include "root" {
   path = find_in_parent_folders("terragrunt.hcl")
 }
 
 terraform {
-  source = "git::git@github.com:cmoreira-dev/iac-aws-ecr-pipeline.git//module?ref=main"
+  source = "git::git@github.com:cmoreira-dev/iac-aws-ecr-pipeline.git//module?ref=v0.1.0"
 }
 
 inputs = {
@@ -56,6 +56,20 @@ inputs = {
 
 `aws_region` already comes from the `inputs` of live-infra's root
 `terragrunt.hcl`.
+
+## Releases
+
+Consumers pin a semver tag (`?ref=vX.Y.Z`), never `main`: an unpinned ref
+rolls out on whatever run of the consumer comes next, without a plan of its
+own.
+
+1. Merge the change to `main` through a PR.
+2. Tag the merge commit and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+   Use semver: patch for fixes and docs, minor for new inputs or resources,
+   major for breaking input changes or destroys.
+3. Renovate (terragrunt manager, `github-tags` datasource) opens the bump PR
+   in live-infra. It only detects tag refs, not branches or commit SHAs.
+   Merging that PR runs the apply, so read its plan first.
 
 ## Inputs
 
@@ -90,6 +104,4 @@ inputs = {
       it 100% explicit that this is the exact permission the pushing
       principal needs.
 - [ ] Decide `BASIC` vs `ENHANCED` for `ecr_scan_type`.
-- [ ] The build-only job on PRs (no push) and the release tag convention
-      (`vX.Y.Z` vs. another scheme) are the responsibility of the GitHub
-      Actions workflow, not this module — see `TODO-ecr-pipeline.md`.
+- [x] Release tag convention: `vX.Y.Z` (see [Releases](#releases)).
