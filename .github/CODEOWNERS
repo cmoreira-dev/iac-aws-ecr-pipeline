@@ -1,0 +1,9 @@
+# A human signs off on the module (its consumers apply it), CI and the agent files
+# (see .agents/protected-paths.txt).
+/module/        @cassioliveiram
+/.github/       @cassioliveiram
+/.agents/       @cassioliveiram
+/.claude/       @cassioliveiram
+/AGENTS.md      @cassioliveiram
+/CLAUDE.md      @cassioliveiram
+/renovate.json  @cassioliveiram

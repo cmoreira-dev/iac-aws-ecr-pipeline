@@ -1,0 +1,21 @@
+name: agent-guard
+
+# AI-native repo gate (org reusable workflow, see the .github repo's docs/ai-native-repos.md):
+# fails pull requests that touch a path of .agents/protected-paths.txt (a human signs off) and checks the
+# AGENTS.md / skills / specs / docs layout every agent relies on.
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: agent-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  agent-guard:
+    uses: cmoreira-dev/.github/.github/workflows/agent-guard.yml@main
+    permissions:
+      contents: read
+      pull-requests: read

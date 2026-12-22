@@ -3,6 +3,10 @@ site_description: 'Reusable Terraform module for the Docker image build & push p
 
 nav:
   - Home: index.md
+  - Product: PRODUCT.md
+  - Decisions:
+      - 'ADR 0001: AI-native layout': adr/0001-ai-native-repo-layout.md
+  - Log: LOG.md
 
 plugins:
   - techdocs-core
