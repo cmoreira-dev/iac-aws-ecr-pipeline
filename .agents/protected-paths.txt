@@ -1,0 +1,17 @@
+# Paths that need a human sign-off (agent-guard fails, ai-review sends them to a human).
+# One Python fnmatch pattern per line, matched on the lowercased path; `*` also matches `/`.
+# The module is applied by its consumers: every change to it needs a human.
+.github/*
+codeowners
+*/codeowners
+renovate.json
+agents.md
+claude.md
+.agents/*
+.claude/*
+module/*
+# Called out on purpose (already covered by module/*): trust, destroy guards, providers.
+module/iam.tf
+module/oidc.tf
+module/ecr.tf
+module/providers.tf
